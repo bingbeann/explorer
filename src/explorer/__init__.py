@@ -2,8 +2,6 @@ from explorer import dijkstra
 
 
 def main() -> None:
-    print("Hello from explorer!")
-
     graph = {
 		"A": {"B": 4, "C": 4},
 		"B": {"A": 4, "C": 2},
