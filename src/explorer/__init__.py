@@ -5,7 +5,7 @@ from math import inf
 def main() -> None:
     print("Hello from explorer!")
 
-    g = {
+    graph = {
 		"A": {"B": 4, "C": 4},
 		"B": {"A": 4, "C": 2},
 		"C": {"A": 4, "B": 2, "D": 3, "E": 1, "F": 6},
@@ -17,7 +17,7 @@ def main() -> None:
     start = "A"
     end = "F"
 
-    distances, parents = dijkstra(g, start)
+    distances, parents = dijkstra(graph, start, end)
 
     paths: list[str] = []
     v = end
@@ -30,7 +30,7 @@ def main() -> None:
     print(f'most optimal path: {paths}')
 
 
-def dijkstra(graph: dict[str, dict[str, int]], start: str):
+def dijkstra(graph: dict[str, dict[str, int]], start: str, end: str):
     distances = { key: inf for key in graph }
     distances[start] = 0
     q = [(0, start)]
@@ -39,6 +39,9 @@ def dijkstra(graph: dict[str, dict[str, int]], start: str):
 
     while q:
         current_distance, current_vertex = heapq.heappop(q)
+
+        if current_vertex == end:
+            break
 
         if current_distance > distances[current_vertex]:
             continue
