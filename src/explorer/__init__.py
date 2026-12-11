@@ -40,6 +40,9 @@ def dijkstra(graph: dict[str, dict[str, int]], start: str, end: str):
     while q:
         current_distance, current_vertex = heapq.heappop(q)
 
+        # At this point `current_vertex` already visited by all neighbouring
+        # vertexes and is in optimal condition, no need to revisit the edges
+        # back to them.
         if current_vertex == end:
             break
 
