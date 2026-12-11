@@ -20,10 +20,10 @@ def main() -> None:
     distances, parents = dijkstra(g, start)
 
     paths: list[str] = []
-    parent = parents[end]
-    while parent:
-        paths.append(parent)
-        parent = parents.get(parent)
+    v = end
+    while v:
+        paths.append(v)
+        v = parents.get(v)
     paths.reverse()
 
     print(f'distances: {distances}')
