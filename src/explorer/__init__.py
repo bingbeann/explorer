@@ -46,11 +46,11 @@ def dijkstra(graph: dict[str, dict[str, int]], start: str, end: str):
         if current_distance > distances[current_vertex]:
             continue
 
-        for v, e in graph[current_vertex].items():
-            distance = current_distance + e
-            if distance < distances[v]:
-                distances[v] = distance
-                heapq.heappush(q, (distance, v))
-                parents[v] = current_vertex
+        for vertex, edge in graph[current_vertex].items():
+            distance = current_distance + edge
+            if distance < distances[vertex]:
+                distances[vertex] = distance
+                heapq.heappush(q, (distance, vertex))
+                parents[vertex] = current_vertex
 
     return distances, parents
