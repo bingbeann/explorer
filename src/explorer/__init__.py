@@ -50,5 +50,4 @@ def dijkstra(graph: dict[str, dict[str, int]], start: str):
                 heapq.heappush(q, (distance, v))
                 parents[v] = current_vertex
 
-    print(f'parents: {parents}')
     return distances, parents
